@@ -6,6 +6,10 @@ In a PR that changes something users will notice, add a line under **Unreleased*
 
 ## Unreleased
 
+### New
+
+- App Home Gate holds back the "you opened this app" event until you approve it.
+
 ## Build 180
 
 ### New

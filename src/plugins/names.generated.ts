@@ -4,6 +4,7 @@ export const PLUGINS = [
   'AdminBackend',
   'AnonymiseFileNames',
   'AntiZalgo',
+  'AppHomeGate',
   'Australian',
   'bChannel',
   'BetterBlock',
