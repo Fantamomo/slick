@@ -10,6 +10,7 @@ export const USERSCRIPT_MAIN_PLUGINS = [
   'BetterGifs',
   'ClearURLs',
   'DeArrow',
+  'HackatimeStats',
   'HcaStatus',
   'InstalledApps',
   'PrivateChannelMapper',
