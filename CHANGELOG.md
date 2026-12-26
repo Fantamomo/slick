@@ -6,6 +6,10 @@ In a PR that changes something users will notice, add a line under **Unreleased*
 
 ## Unreleased
 
+### New
+
+- HackatimeStats shows Hackatime coding stats and leaderboard ranks on profiles.
+
 ## Build 180
 
 ### New
