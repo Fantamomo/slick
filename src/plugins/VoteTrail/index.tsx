@@ -1,6 +1,6 @@
-import SlickPlugin, {type SlackMessage} from '$slick';
+import SlickPlugin, { type SlackMessage } from '$slick';
 import * as meta from './meta';
-import {CHANNEL_ID_META} from './meta';
+import { CHANNEL_ID_META } from './meta';
 
 const STORAGE_KEY = 'trails';
 
@@ -79,7 +79,7 @@ export default class VoteTrail extends SlickPlugin<typeof meta.settings> {
         <>
           <Original {...props} />
           {here.map((change) => (
-            <this.Line key={`${change.anchor}-${change.time}`} trail={trail} change={change}/>
+            <this.Line key={`${change.anchor}-${change.time}`} trail={trail} change={change} />
           ))}
         </>
       );
@@ -132,8 +132,8 @@ export default class VoteTrail extends SlickPlugin<typeof meta.settings> {
     }
   }
 
-  private Line = ({trail, change}: { trail: meta.Trail; change: meta.Change }) => {
-    const {Button} = this.api.elements;
+  private Line = ({ trail, change }: { trail: meta.Trail; change: meta.Change }) => {
+    const { Button } = this.api.elements;
     const toggle = () => {
       trail.hidden = !trail.hidden;
       this.changed();
@@ -156,10 +156,10 @@ export default class VoteTrail extends SlickPlugin<typeof meta.settings> {
             )}
             {this.config.showTime !== false && (
               <span className="slick-vote-trail__time">
-                {new Date(change.time * 1000).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}
+                {new Date(change.time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </span>
             )}
-            <span className="slick-vote-trail__rule"/>
+            <span className="slick-vote-trail__rule" />
           </>
         )}
         {(!trail.hidden || index === 0 || index === trail.changes.length - 1) && (
@@ -212,7 +212,7 @@ export default class VoteTrail extends SlickPlugin<typeof meta.settings> {
     const up = text.match(/Upvotes:\s*([\d,]+)/i);
     const down = text.match(/Downvotes:\s*([\d,]+)/i);
     if (!up || !down) return;
-    return {up: Number(up[1].replaceAll(',', '')), down: Number(down[1].replaceAll(',', ''))} as meta.Counts;
+    return { up: Number(up[1].replaceAll(',', '')), down: Number(down[1].replaceAll(',', '')) } as meta.Counts;
   }
 
   private record(
@@ -236,7 +236,7 @@ export default class VoteTrail extends SlickPlugin<typeof meta.settings> {
       last.down += down;
       last.time = time;
       if (!last.up && !last.down) trail.changes.pop();
-    } else trail.changes.push({anchor, up, down, time});
+    } else trail.changes.push({ anchor, up, down, time });
     if (trail.changes.length > 100) trail.changes.splice(0, trail.changes.length - 100);
     return true;
   }
@@ -244,7 +244,7 @@ export default class VoteTrail extends SlickPlugin<typeof meta.settings> {
   private trailFor(key: string) {
     let trail = this.trails.get(key);
     if (!trail) {
-      trail = {changes: [], hidden: false, last: 0};
+      trail = { changes: [], hidden: false, last: 0 };
       this.trails.set(key, trail);
       while (this.trails.size > 100) this.trails.delete(this.trails.keys().next().value!);
     }
