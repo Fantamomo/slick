@@ -6,6 +6,10 @@ In a PR that changes something users will notice, add a line under **Unreleased*
 
 ## Unreleased
 
+### New
+
+- UserMemberships shows all conversations a user is member of on there profile.
+
 ## Build 180
 
 ### New
