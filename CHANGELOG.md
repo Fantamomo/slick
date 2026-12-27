@@ -6,6 +6,10 @@ In a PR that changes something users will notice, add a line under **Unreleased*
 
 ## Unreleased
 
+### New
+
+- VoteTrail shows how anonymous votes in #meta threads changed between replies.
+
 ## Build 180
 
 ### New
