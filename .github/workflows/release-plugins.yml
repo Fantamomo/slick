@@ -1,0 +1,65 @@
+name: Release plugins
+
+on:
+  push:
+    branches: [terra-submission]
+    paths:
+      - 'src/plugins/HackatimeStats/**'
+      - 'src/plugins/UserMemberships/**'
+      - 'src/plugins/VoteTrail/**'
+      - 'src/shared/**'
+      - 'scripts/build/plugin.ts'
+      - 'scripts/build-release-plugins.ts'
+      - '.github/workflows/release-plugins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build:release-plugins
+
+      - name: Create or update the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=(dist/plugins/*.js)
+          base="https://github.com/$GITHUB_REPOSITORY/releases/latest/download"
+          tag="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
+          if [ -n "$tag" ]; then
+            echo "Updating $tag"
+            gh release upload "$tag" "${files[@]}" --clobber
+          else
+            tag="plugins"
+            {
+              echo "Slick plugins built as single files."
+              echo
+              echo "Install from **Slick Settings > Plugins**: **Install from URL** with a link below (it updates itself when this release changes), or download the \`.js\` and use **Install plugin...**. The \`.user.js\` files are for Violentmonkey."
+              echo
+              for f in dist/plugins/*.js; do
+                case "$f" in *.user.js) continue ;; esac
+                echo "- \`$base/$(basename "$f")\`"
+              done
+              echo
+              echo "HackatimeStats fetches from the Slack page when installed this way, which works on desktop only."
+            } > notes.md
+            gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --title "Plugins" --notes-file notes.md --latest
+          fi

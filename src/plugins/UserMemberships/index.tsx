@@ -1,7 +1,6 @@
 import SlickPlugin from '$slick';
 import * as meta from './meta.ts';
-import { type Conversation, type Filter, FILTERS, pick } from './conversations.ts';
-import { getActiveTeam } from '../../app/slack/localConfig.ts';
+import { activeTeamId, type Conversation, type Filter, FILTERS, pick } from './conversations.ts';
 
 const PREVIEW = 20;
 
@@ -217,7 +216,7 @@ export default class UserMemberships extends SlickPlugin<typeof meta.settings> {
     if (c.is_im && c.user) {
       const member = this.api.members.useMember(c.user);
       const name = member?.profile?.display_name || member?.real_name || member?.name || c.user;
-      const params = new URLSearchParams({ team: getActiveTeam()?.id ?? '', id: c.id });
+      const params = new URLSearchParams({ team: activeTeamId(), id: c.id });
       return (
         <a className="c-link" href={`slack://channel?${params}`} onClick={this.openDm}>
           @{name}

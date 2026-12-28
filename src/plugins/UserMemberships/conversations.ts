@@ -35,3 +35,13 @@ const KEEP: (keyof Conversation)[] = ['id', 'name', 'user', 'creator', 'is_priva
 export function pick(conversation: Conversation): Conversation {
   return Object.fromEntries(KEEP.map((k) => [k, conversation[k]])) as Conversation;
 }
+
+export function activeTeamId(): string {
+  const routed = /^\/client\/([^/]+)/.exec(location.pathname)?.[1];
+  if (routed) return decodeURIComponent(routed);
+  try {
+    return JSON.parse(localStorage.getItem('localConfig_v2') || '{}').lastActiveTeamId ?? '';
+  } catch {
+    return '';
+  }
+}

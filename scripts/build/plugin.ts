@@ -70,7 +70,7 @@ function describe(code: string, fallback: string) {
   const text = (value: unknown, or: string) => (typeof value === 'string' && value ? value : or);
   try {
     new Function('globalThis', code)({ __slickPlugins: queue });
-    const PluginClass = queue[0]?.(() => ({ __esModule: true, SlickPlugin }));
+    const PluginClass = queue[0]?.(() => ({ __esModule: true, default: SlickPlugin, SlickPlugin }));
     const id = text(PluginClass?.id, fallback);
     return { id, name: text(PluginClass?.pluginName, id), description: text(PluginClass?.description, '') };
   } catch {
