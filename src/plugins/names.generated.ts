@@ -28,6 +28,7 @@ export const PLUGINS = [
   'DeArrow',
   'Experiments',
   'FocusProfiles',
+  'HackatimeStats',
   'HaikuWarning',
   'HcaStatus',
   'HideResolved',

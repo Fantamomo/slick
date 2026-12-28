@@ -8,6 +8,7 @@ In a PR that changes something users will notice, add a line under **Unreleased*
 
 ### New
 
+- HackatimeStats shows Hackatime coding stats and leaderboard ranks on profiles.
 - UserMemberships shows all conversations a user is member of on there profile.
 - VoteTrail shows how anonymous votes in #meta threads changed between replies.
 

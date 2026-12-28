@@ -21,6 +21,7 @@ export const BACKGROUND_PLUGINS = [
   'ClearURLs',
   'Click2Load',
   'DeArrow',
+  'HackatimeStats',
   'HcaStatus',
   'InstalledApps',
   'NoTrack',
